@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagement Clearance Certificate — BCG Onboarding</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    @media print {
+      .nav, .no-print, .page-footer { display: none !important; }
+      body { background: white; }
+      .cert-wrapper { padding: 0; }
+      canvas { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav no-print">
+  <a class="nav-brand" href="dashboard.html">
+    <span class="logo-pill">BCG</span><span>Onboarding Platform</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html"><span>← Dashboard</span></a>
+    <a class="nav-link" href="resources.html"><span>Resources</span></a>
+    <a class="nav-link active" href="certificate.html"><span>Certificate</span></a>
+  </div>
+  <div class="nav-user-chip">
+    <div class="nav-avatar" id="nav-avatar">?</div>
+    <span id="nav-user">—</span>
+    <button class="btn-logout" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<div class="page-hero no-print">
+  <div class="page-hero-inner">
+    <h1>Engagement Clearance Certificate</h1>
+    <p>Auto-generated certificate confirming completion of all onboarding modules</p>
+  </div>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- Not complete warning -->
+  <div id="incomplete-notice" style="display:none" class="alert alert-warn mt-4 mb-4">
+    ⚠️ <div>
+      <strong>Not yet complete.</strong> You need to pass all 6 modules (including the Action Checklist) to generate your certificate.
+      <a href="dashboard.html" style="color:var(--bcg-green);font-weight:600;margin-left:8px">Go to Dashboard →</a>
+    </div>
+  </div>
+
+  <!-- Certificate canvas -->
+  <div id="cert-section" style="display:none">
+    <div class="cert-wrapper mt-4" style="display:flex;flex-direction:column;align-items:center;gap:1.5rem">
+      <canvas id="cert-canvas" width="900" height="636"></canvas>
+
+      <div class="no-print" style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
+        <button onclick="downloadCert()" class="btn btn-primary btn-lg">
+          ⬇️ Download Certificate (PNG)
+        </button>
+        <button onclick="window.print()" class="btn btn-outline btn-lg">
+          🖨️ Print Certificate
+        </button>
+        <a href="dashboard.html" class="btn btn-secondary btn-lg">← Dashboard</a>
+      </div>
+
+      <div class="no-print alert alert-info" style="max-width:600px;text-align:center">
+        📨 <strong>Next step:</strong> Download this certificate and share it with your PCEO (Monika / Arpit) as proof of completed onboarding.
+      </div>
+
+      <!-- Score summary table -->
+      <div class="card no-print" style="width:100%;max-width:600px">
+        <div class="card-header">Module Score Summary</div>
+        <div id="score-table"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer no-print">BCG India GSD Onboarding Platform · Confidential</div>
+
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script>
+const MODULE_NAMES = [
+  'Welcome & Project Overview',
+  "Who's Who & Org Structure",
+  'Ways of Working & Tools',
+  'Compliance, Security & Assets',
+  'Leave, Reimbursements & Essentials',
+  'Action Checklist'
+];
+
+function drawCertificate(state) {
+  const canvas = document.getElementById('cert-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+
+  // Background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Dark green top bar
+  ctx.fillStyle = '#004d2c';
+  ctx.fillRect(0, 0, W, 90);
+
+  // BCG green bottom accent bar
+  ctx.fillStyle = '#006338';
+  ctx.fillRect(0, H - 54, W, 54);
+
+  // Left accent strip
+  ctx.fillStyle = '#006338';
+  ctx.fillRect(0, 90, 6, H - 144);
+
+  // Right accent strip
+  ctx.fillStyle = '#e8f5ee';
+  ctx.fillRect(W - 6, 90, 6, H - 144);
+
+  // Top bar — BCG pill + title
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 22px Inter, Arial, sans-serif';
+  ctx.fillText('BCG', 40, 55);
+
+  // Vertical divider in top bar
+  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.fillRect(80, 22, 2, 46);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.font = '14px Inter, Arial, sans-serif';
+  ctx.fillText('India GSD Onboarding Platform', 96, 48);
+  ctx.font = '11px Inter, Arial, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  ctx.fillText('BCG × Nagarro', 96, 66);
+
+  // "ENGAGEMENT CLEARANCE CERTIFICATE" label
+  ctx.fillStyle = '#006338';
+  ctx.font = 'bold 11px Inter, Arial, sans-serif';
+  ctx.letterSpacing = '3px';
+  const labelText = 'ENGAGEMENT CLEARANCE CERTIFICATE';
+  const labelW = ctx.measureText(labelText).width;
+  ctx.fillText(labelText, (W - labelW) / 2, 138);
+
+  // Decorative line under label
+  ctx.strokeStyle = '#cce8d8';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(80, 148); ctx.lineTo(W - 80, 148);
+  ctx.stroke();
+
+  // "This certifies that" text
+  ctx.fillStyle = '#6b7280';
+  ctx.font = 'italic 16px Georgia, serif';
+  const certText = 'This certifies that';
+  ctx.fillText(certText, (W - ctx.measureText(certText).width) / 2, 188);
+
+  // Recipient name
+  ctx.fillStyle = '#004d2c';
+  ctx.font = 'bold 42px Georgia, serif';
+  const nameText = state.userName;
+  const nameW = ctx.measureText(nameText).width;
+  ctx.fillText(nameText, (W - nameW) / 2, 250);
+
+  // Name underline
+  ctx.strokeStyle = '#006338';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo((W - nameW) / 2, 260);
+  ctx.lineTo((W + nameW) / 2, 260);
+  ctx.stroke();
+
+  // "has successfully completed" text
+  ctx.fillStyle = '#6b7280';
+  ctx.font = 'italic 16px Georgia, serif';
+  const compText = 'has successfully completed the';
+  ctx.fillText(compText, (W - ctx.measureText(compText).width) / 2, 296);
+
+  // Program name
+  ctx.fillStyle = '#1f2937';
+  ctx.font = 'bold 20px Inter, Arial, sans-serif';
+  const progText = 'BCG India GSD Engagement Onboarding Program';
+  ctx.fillText(progText, (W - ctx.measureText(progText).width) / 2, 330);
+
+  // All 6 modules line
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '14px Inter, Arial, sans-serif';
+  const modText = 'All 6 modules — including compliance acknowledgement and action checklist';
+  ctx.fillText(modText, (W - ctx.measureText(modText).width) / 2, 358);
+
+  // Divider
+  ctx.strokeStyle = '#e5e7eb';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(80, 378); ctx.lineTo(W - 80, 378);
+  ctx.stroke();
+
+  // Score boxes — 6 modules in a row
+  const modules = ['module1','module2','module3','module4','module5','module6'];
+  const shortNames = ['Welcome', "Who's Who", 'Ways of Working', 'Compliance', 'Leave & Reimb.', 'Checklist'];
+  const boxW = 120, boxH = 58, gap = 14;
+  const totalBoxW = (boxW * 6) + (gap * 5);
+  const startX = (W - totalBoxW) / 2;
+  const boxY = 394;
+
+  modules.forEach((key, i) => {
+    const mod = state.modules[key];
+    const x = startX + i * (boxW + gap);
+    const score = mod.score !== null ? mod.score + '%' : '—';
+    const passed = mod.status === 'completed';
+
+    // Box background
+    ctx.fillStyle = passed ? '#f0fdf4' : '#f9fafb';
+    ctx.strokeStyle = passed ? '#86efac' : '#e5e7eb';
+    ctx.lineWidth = 1;
+    roundRect(ctx, x, boxY, boxW, boxH, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // Module number
+    ctx.fillStyle = '#9ca3af';
+    ctx.font = '10px Inter, Arial, sans-serif';
+    ctx.fillText('M' + (i + 1), x + 10, boxY + 16);
+
+    // Score
+    ctx.fillStyle = passed ? '#16a34a' : '#6b7280';
+    ctx.font = 'bold 20px Inter, Arial, sans-serif';
+    const scoreW = ctx.measureText(score).width;
+    ctx.fillText(score, x + (boxW - scoreW) / 2, boxY + 36);
+
+    // Module name
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '9px Inter, Arial, sans-serif';
+    const snW = ctx.measureText(shortNames[i]).width;
+    ctx.fillText(shortNames[i], x + (boxW - snW) / 2, boxY + 50);
+  });
+
+  // Completion date
+  const certDate = formatDate(state.certificateDate || new Date().toISOString());
+  ctx.fillStyle = '#9ca3af';
+  ctx.font = '12px Inter, Arial, sans-serif';
+  const dateText = 'Date of Completion: ' + certDate;
+  ctx.fillText(dateText, (W - ctx.measureText(dateText).width) / 2, 476);
+
+  // Email
+  ctx.fillStyle = '#9ca3af';
+  ctx.font = '11px Inter, Arial, sans-serif';
+  const emailText = state.userEmail;
+  ctx.fillText(emailText, (W - ctx.measureText(emailText).width) / 2, 494);
+
+  // Bottom bar text
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.font = '12px Inter, Arial, sans-serif';
+  const bottomText = 'BCG India GSD × Nagarro Engagement Onboarding · Confidential';
+  ctx.fillText(bottomText, (W - ctx.measureText(bottomText).width) / 2, H - 22);
+
+  // Checkmark badge
+  ctx.fillStyle = '#006338';
+  ctx.beginPath();
+  ctx.arc(W - 100, 270, 36, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 26px Arial';
+  ctx.fillText('✓', W - 114, 282);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function downloadCert() {
+  const canvas = document.getElementById('cert-canvas');
+  const a = document.createElement('a');
+  a.download = 'BCG_Onboarding_Certificate.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+function renderScoreTable(state) {
+  const container = document.getElementById('score-table');
+  const modules = ['module1','module2','module3','module4','module5','module6'];
+  container.innerHTML = modules.map((key, i) => {
+    const mod = state.modules[key];
+    const passed = mod.status === 'completed';
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--gray-100)">
+        <span style="font-size:.875rem;color:var(--gray-700)">Module ${i+1} — ${MODULE_NAMES[i]}</span>
+        <div style="display:flex;align-items:center;gap:.75rem">
+          <span class="score-chip">${mod.score !== null ? mod.score + '%' : '—'}</span>
+          <span style="font-size:.8rem">${passed ? '✅' : '⏳'}</span>
+        </div>
+      </div>
+    `;
+  }).join('') + `
+    <div style="padding:10px 20px;font-size:.8rem;color:var(--gray-400)">
+      Completed: ${formatDate(state.certificateDate)}
+    </div>
+  `;
+}
+
+// Init
+const state = requireAuth();
+if (state) {
+  const initials = state.userName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('nav-avatar').textContent = initials;
+  document.getElementById('nav-user').textContent = state.userName.split(' ')[0];
+
+  if (!state.overallComplete) {
+    document.getElementById('incomplete-notice').style.display = 'flex';
+  } else {
+    document.getElementById('cert-section').style.display = 'block';
+    drawCertificate(state);
+    renderScoreTable(state);
+  }
+}
+</script>
+</body>
+</html>

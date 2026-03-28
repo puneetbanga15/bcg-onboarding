@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources Library — BCG Onboarding</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="dashboard.html">
+    <span class="logo-pill">BCG</span><span>Onboarding Platform</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html"><span>← Dashboard</span></a>
+    <a class="nav-link active" href="resources.html"><span>Resources</span></a>
+    <a class="nav-link" href="certificate.html"><span>Certificate</span></a>
+  </div>
+  <div class="nav-user-chip">
+    <div class="nav-avatar" id="nav-avatar">?</div>
+    <span id="nav-user">—</span>
+    <button class="btn-logout" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <h1>Resources Library</h1>
+    <p>Everything you need during your BCG India GSD engagement — always accessible from here.</p>
+  </div>
+</div>
+
+<div class="page-wrapper-wide">
+
+  <!-- Quick links row -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem;margin:2rem 0 1rem">
+    <a href="https://one.nagarro.com" target="_blank" class="btn btn-outline" style="justify-content:flex-start;gap:10px">
+      <span>⏱️</span> one.nagarro.com
+    </a>
+    <a href="https://www.concursolutions.com" target="_blank" class="btn btn-outline" style="justify-content:flex-start;gap:10px">
+      <span>💰</span> SAP Concur
+    </a>
+    <a href="#ginger-ref" class="btn btn-outline" style="justify-content:flex-start;gap:10px">
+      <span>🤖</span> Ginger Commands
+    </a>
+    <a href="#contacts-ref" class="btn btn-outline" style="justify-content:flex-start;gap:10px">
+      <span>📞</span> Key Contacts
+    </a>
+    <a href="#workpackage-ref" class="btn btn-outline" style="justify-content:flex-start;gap:10px">
+      <span>🔑</span> Work Package IDs
+    </a>
+  </div>
+
+  <!-- Resource cards -->
+  <div class="section-title">All Resources</div>
+  <div class="resource-grid mb-4" id="resource-grid"></div>
+
+  <!-- Ginger commands reference -->
+  <div class="section-title" id="ginger-ref">Ginger Quick Reference</div>
+  <div class="card mb-4">
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem">
+        <div>
+          <div style="font-size:.8rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem">Timesheet Commands</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <div style="background:var(--gray-900);color:#86efac;border-radius:8px;padding:10px 14px;font-family:monospace;font-size:.85rem">
+              #timesheet --addtask
+              <div style="color:var(--gray-400);font-size:.75rem;margin-top:4px;font-family:sans-serif">Add a new timesheet task (needs Work Package ID, bill code, work item name)</div>
+            </div>
+            <div style="background:var(--gray-900);color:#86efac;border-radius:8px;padding:10px 14px;font-family:monospace;font-size:.85rem">
+              #timesheet --show
+              <div style="color:var(--gray-400);font-size:.75rem;margin-top:4px;font-family:sans-serif">View timesheets from the past 7 days</div>
+            </div>
+            <div style="background:var(--gray-900);color:#86efac;border-radius:8px;padding:10px 14px;font-family:monospace;font-size:.85rem">
+              #timesheet --delete
+              <div style="color:var(--gray-400);font-size:.75rem;margin-top:4px;font-family:sans-serif">Delete an incorrectly submitted timesheet</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:.8rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem">Support Tickets</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <div style="background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;font-size:.875rem">
+              <div style="font-weight:600">Timesheet Issues</div>
+              <div style="color:var(--gray-500);font-size:.8rem">Internal Systems → OneERP Timesheet submission or modifications</div>
+            </div>
+            <div style="background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;font-size:.875rem">
+              <div style="font-weight:600">Reimbursement Queries</div>
+              <div style="color:var(--gray-500);font-size:.8rem">Expense Settlement → Reimbursement queries</div>
+            </div>
+            <div style="background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:10px 14px;font-size:.875rem">
+              <div style="font-weight:600">VDI Setup</div>
+              <div style="color:var(--gray-500);font-size:.8rem">IT → Software Installation (Windows App Desktop Client + Zoom VDI Plugin)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Work Package IDs -->
+  <div class="section-title" id="workpackage-ref">Work Package IDs</div>
+  <div class="card mb-4">
+    <div class="card-body">
+      <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+        <thead>
+          <tr style="background:var(--gray-50)">
+            <th style="text-align:left;padding:10px 14px;border-bottom:2px solid var(--gray-200);color:var(--gray-600)">Project</th>
+            <th style="text-align:left;padding:10px 14px;border-bottom:2px solid var(--gray-200);color:var(--gray-600)">Work Package ID</th>
+            <th style="text-align:left;padding:10px 14px;border-bottom:2px solid var(--gray-200);color:var(--gray-600)">Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:var(--bcg-green-light)">
+            <td style="padding:10px 14px;font-weight:700;color:var(--bcg-green)">BCG India GSD</td>
+            <td style="padding:10px 14px;font-family:monospace">C100164800012369.1.2</td>
+            <td style="padding:10px 14px"><span class="badge badge-success">Default</span></td>
+          </tr>
+          <tr>
+            <td style="padding:10px 14px">Career Development Project</td>
+            <td style="padding:10px 14px;font-family:monospace">C100164800015158.1.1</td>
+            <td style="padding:10px 14px"><span class="badge badge-module">Default</span></td>
+          </tr>
+          <tr style="background:var(--gray-50)">
+            <td style="padding:10px 14px">BCG GSD India Other</td>
+            <td style="padding:10px 14px;font-family:monospace">C100164800010935.1.1</td>
+            <td style="padding:10px 14px"><span class="badge badge-module">Default</span></td>
+          </tr>
+          <tr>
+            <td style="padding:10px 14px">BCG SAM</td>
+            <td style="padding:10px 14px;font-family:monospace">C100164800010857.1.1</td>
+            <td style="padding:10px 14px"><span class="badge badge-module">Default</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Key Contacts -->
+  <div class="section-title" id="contacts-ref">Key Contacts & Addresses</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem" class="mb-4">
+    <div class="card">
+      <div class="card-body">
+        <div style="font-size:.8rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem">Distribution Group</div>
+        <div style="font-size:1rem;font-weight:600;color:var(--bcg-green)">bcg.gsd@nagarro.com</div>
+        <div style="font-size:.8rem;color:var(--gray-500);margin-top:4px">DG BCG GSD — main team distribution list</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div style="font-size:.8rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem">VDI Support (BCG IT)</div>
+        <div style="font-size:.875rem;color:var(--gray-700)">Yelisetty.KranthiKumar@bcg.com</div>
+        <div style="font-size:.875rem;color:var(--gray-700);margin-top:4px">Yadav.Yashpal@bcg.com</div>
+        <div style="font-size:.8rem;color:var(--gray-500);margin-top:4px">Keep PMO in loop on all VDI issues</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div style="font-size:.8rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem">Reimbursement Approval</div>
+        <div style="font-size:.875rem;color:var(--gray-700)">Devinder Kumar</div>
+        <div style="font-size:.8rem;color:var(--gray-500)">devinder.kumar@nagarro.com</div>
+        <div style="font-size:.875rem;color:var(--gray-700);margin-top:6px">Rachin Sarin</div>
+        <div style="font-size:.8rem;color:var(--gray-500)">rachin.sarin@nagarro.com</div>
+        <div style="font-size:.8rem;color:var(--warning);margin-top:4px">CC: monika.singh01@nagarro.com</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div style="font-size:.8rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem">BCG Office Address</div>
+        <div style="font-size:.875rem;color:var(--gray-700);line-height:1.7">
+          The Boston Consulting Group<br>
+          17th Floor, Building 10C<br>
+          DLF CyberHub, Phase III<br>
+          Gurgaon, Haryana 122 002
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">BCG India GSD Onboarding Platform · Resources are always accessible regardless of module progress · Confidential</div>
+
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script>
+  const state = requireAuth();
+  if (state) {
+    const initials = state.userName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('nav-avatar').textContent = initials;
+    document.getElementById('nav-user').textContent = state.userName.split(' ')[0];
+  }
+
+  // Render resource cards
+  const grid = document.getElementById('resource-grid');
+  RESOURCES.forEach(r => {
+    const a = document.createElement('a');
+    a.href = r.link;
+    a.target = r.link !== '#' ? '_blank' : '_self';
+    a.className = 'resource-card';
+    a.innerHTML = `
+      <div class="resource-icon">${r.icon}</div>
+      <div>
+        <h4>${r.title}</h4>
+        <p>${r.desc}</p>
+      </div>
+    `;
+    grid.appendChild(a);
+  });
+</script>
+</body>
+</html>

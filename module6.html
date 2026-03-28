@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6 — Action Checklist</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="dashboard.html">
+    <span class="logo-pill">BCG</span><span>Onboarding Platform</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html"><span>← Dashboard</span></a>
+    <a class="nav-link" href="resources.html"><span>Resources</span></a>
+  </div>
+  <div class="nav-user-chip">
+    <div class="nav-avatar" id="nav-avatar">?</div>
+    <span id="nav-user">—</span>
+    <button class="btn-logout" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="dashboard.html">Dashboard</a> <span>›</span> <span>Module 6</span>
+    </div>
+    <h1>Module 6 — Action Checklist</h1>
+    <p>The final gate. Self-declare each action you've completed. 100% = Engagement Clearance Certificate.</p>
+  </div>
+</div>
+
+<div class="page-wrapper">
+
+  <div style="margin-bottom:1.5rem" id="module-status-badge"></div>
+
+  <div class="alert alert-warn mb-4">
+    ✋ <strong>Self-declaration:</strong> By checking each item you confirm you have genuinely completed that action. This checklist is your professional commitment. Your certificate will carry your name, completion date, and all module scores.
+  </div>
+
+  <!-- Progress bar for checklist -->
+  <div class="card mb-4">
+    <div class="card-body" style="padding:1.25rem 1.5rem">
+      <div class="progress-label">
+        <span class="font-bold text-sm">Checklist Completion</span>
+        <span id="checklist-pct" class="text-sm text-muted">0 of 7 items confirmed</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="checklist-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checklist -->
+  <div class="section-title">Your Onboarding Actions</div>
+  <div class="card mb-4" id="checklist-container"></div>
+
+  <!-- Complete button -->
+  <div id="complete-section" style="text-align:center;margin-top:1.5rem">
+    <button id="complete-btn" class="btn btn-primary btn-lg" onclick="completeOnboarding()" disabled style="padding:16px 48px;font-size:1.05rem">
+      🎓 Complete Onboarding & Get Certificate
+    </button>
+    <p class="text-sm text-muted mt-2">All 7 items must be confirmed to proceed</p>
+  </div>
+
+  <!-- Success banner (hidden until complete) -->
+  <div id="success-banner" style="display:none" class="result-card result-pass mt-4">
+    <div class="result-score-circle">🏆</div>
+    <div class="result-title">Onboarding Complete!</div>
+    <p style="color:var(--gray-500);margin-bottom:1.5rem">
+      Congratulations! You have completed all 6 modules of the BCG India GSD Onboarding Program.<br>
+      Your Engagement Clearance Certificate is ready to download.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="certificate.html" class="btn btn-primary btn-lg">📜 Download My Certificate →</a>
+      <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">BCG India GSD Onboarding Platform · Confidential</div>
+
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script>
+  let state = requireAuth();
+  if (!state) window.location.href = 'index.html';
+
+  const checklist = MODULES_DATA.module6.checklist;
+  const totalItems = checklist.length;
+
+  function init() {
+    const initials = state.userName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('nav-avatar').textContent = initials;
+    document.getElementById('nav-user').textContent = state.userName.split(' ')[0];
+    renderModuleStatus(6);
+
+    if (state.modules.module6.status === 'locked') {
+      window.location.href = 'dashboard.html';
+      return;
+    }
+
+    // If already complete, show success
+    if (state.overallComplete) {
+      document.getElementById('complete-section').style.display = 'none';
+      document.getElementById('success-banner').style.display = 'block';
+    }
+
+    renderChecklist();
+    updateProgress();
+  }
+
+  function renderChecklist() {
+    const container = document.getElementById('checklist-container');
+    container.innerHTML = '';
+    checklist.forEach(item => {
+      const checked = !!state.checklist[item.id];
+      const div = document.createElement('div');
+      div.className = 'checklist-item' + (checked ? ' checked' : '');
+      div.id = 'cl-row-' + item.id;
+      div.innerHTML = `
+        <div class="checkbox-custom" id="chk-${item.id}" onclick="toggleItem('${item.id}')">
+          ${checked ? '✓' : ''}
+        </div>
+        <div class="checklist-text">
+          <h4>${item.label}</h4>
+          <p>${item.description}</p>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function toggleItem(itemId) {
+    if (state.overallComplete) return; // locked after completion
+    const current = !!state.checklist[itemId];
+    recordChecklistItem(itemId, !current);
+    state = getState();
+    // Update UI
+    const row = document.getElementById('cl-row-' + itemId);
+    const chk = document.getElementById('chk-' + itemId);
+    if (!current) {
+      row.classList.add('checked');
+      chk.textContent = '✓';
+    } else {
+      row.classList.remove('checked');
+      chk.textContent = '';
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const checked = checklist.filter(item => !!state.checklist[item.id]).length;
+    const pct = Math.round((checked / totalItems) * 100);
+    document.getElementById('checklist-fill').style.width = pct + '%';
+    document.getElementById('checklist-pct').textContent = `${checked} of ${totalItems} items confirmed`;
+    const btn = document.getElementById('complete-btn');
+    btn.disabled = checked < totalItems;
+    if (checked === totalItems) {
+      btn.textContent = '🎓 Complete Onboarding & Get Certificate';
+    } else {
+      btn.textContent = `Confirm all items (${checked}/${totalItems})`;
+    }
+  }
+
+  function completeOnboarding() {
+    const done = checkChecklistComplete(totalItems);
+    if (done) {
+      state = getState();
+      document.getElementById('complete-section').style.display = 'none';
+      document.getElementById('success-banner').style.display = 'block';
+      document.getElementById('success-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      renderModuleStatus(6);
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>

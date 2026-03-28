@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 — Compliance, Security & Asset Management</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="dashboard.html">
+    <span class="logo-pill">BCG</span><span>Onboarding Platform</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html"><span>← Dashboard</span></a>
+    <a class="nav-link" href="resources.html"><span>Resources</span></a>
+  </div>
+  <div class="nav-user-chip">
+    <div class="nav-avatar" id="nav-avatar">?</div>
+    <span id="nav-user">—</span>
+    <button class="btn-logout" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="dashboard.html">Dashboard</a> <span>›</span> <span>Module 4</span>
+    </div>
+    <h1>Module 4 — Compliance, Security & Assets</h1>
+    <p>Data security, NDA obligations, BCG laptop rules, VDI setup, and compliance training deadlines</p>
+  </div>
+</div>
+
+<div class="page-wrapper">
+
+  <div class="module-steps mt-4">
+    <div class="step-item active"><div class="step-dot">1</div> Watch Video</div>
+    <div class="step-arrow">›</div>
+    <div class="step-item"><div class="step-dot">2</div> Security Rules</div>
+    <div class="step-arrow">›</div>
+    <div class="step-item"><div class="step-dot">3</div> 8 Questions + 2 Scenarios</div>
+    <div class="step-arrow">›</div>
+    <div class="step-item"><div class="step-dot">4</div> Pass at 80%</div>
+  </div>
+
+  <div style="margin-bottom:1.5rem" id="module-status-badge"></div>
+
+  <div class="alert alert-warn mb-3">
+    ⚠️ <strong>This is the most critical module.</strong> Security and compliance failures can result in escalation, loss of system access, or serious professional consequences. Read every section carefully.
+  </div>
+
+  <div class="section-title">Watch the Module Video</div>
+  <div class="video-container mb-4">
+    <div class="video-label">▶ Module 4 — Compliance, Security & Asset Management</div>
+    <video controls preload="metadata">
+      <source src="videos/step4.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="section-title">Security & Compliance Rules</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem" class="mb-4">
+
+    <div class="card">
+      <div class="card-header" style="color:var(--danger)">🚨 Compliance Trainings</div>
+      <div class="card-body" style="font-size:.875rem;color:var(--gray-600)">
+        <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:.4rem">
+          <li>Complete <strong>all</strong> trainings (Security, Cultural, POSH) by due date</li>
+          <li>Applies to both BCG and Nagarro systems</li>
+          <li>Failure → escalation + <strong>inactivation of critical apps</strong></li>
+          <li>This will directly block your daily deliverables</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">💻 BCG Laptop Rules</div>
+      <div class="card-body" style="font-size:.875rem;color:var(--gray-600)">
+        <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:.4rem">
+          <li>Official tasks <strong>only</strong> — no personal use</li>
+          <li>Never copy artefacts to personal email, GitHub, or drives</li>
+          <li>Lock it when away — even at home</li>
+          <li>Report serial number + hostname to PMO on receipt</li>
+          <li>Check asset condition and report damage immediately</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">🔒 Data Security</div>
+      <div class="card-body" style="font-size:.875rem;color:var(--gray-600)">
+        <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:.4rem">
+          <li>All access requests need <strong>formal approval</strong></li>
+          <li>Read/write/delete permissions — handle with due care</li>
+          <li>Use anonymised data where possible</li>
+          <li>Dispose of sensitive data once objective is met</li>
+          <li>Open-source software: get <strong>customer technical owner approval</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">📧 BCG Mailbox Rules</div>
+      <div class="card-body" style="font-size:.875rem;color:var(--gray-600)">
+        <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:.4rem">
+          <li>Send <strong>OneDrive links</strong> — never email attachments</li>
+          <li>Never forward BCG data via personal email</li>
+          <li>Any breach → serious professional implications</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">🖥️ OS & VDI Updates</div>
+      <div class="card-body" style="font-size:.875rem;color:var(--gray-600)">
+        <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:.4rem">
+          <li>Keep Windows updated on <strong>both</strong> BCG & Nagarro laptops</li>
+          <li>Connect VPN regularly to receive security updates</li>
+          <li>Anti-virus must stay up to date</li>
+          <li>Neglect can lead to <strong>laptop replacement</strong></li>
+          <li>VDI issues: raise ticket + email KranthiKumar & Yashpal at BCG</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">📦 Asset Management</div>
+      <div class="card-body" style="font-size:.875rem;color:var(--gray-600)">
+        <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:.4rem">
+          <li>Maintain all assets including pass-gate and hardcopy docs</li>
+          <li>No personal data/files on BCG laptop at any time</li>
+          <li>No physical media transfer — dispose properly</li>
+          <li>Outside NCR: pack laptop in original box for return</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Module Quiz — 8 Questions + 2 Gray-Area Scenarios</div>
+  <div class="alert alert-info mb-3">
+    📌 The scenarios test your judgement in <strong>ambiguous, real-world situations</strong> where the right answer may not be obvious. Think carefully. You need <strong>80%</strong> to pass.
+  </div>
+
+  <div class="quiz-wrap">
+    <div id="quiz-container"></div>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap" class="mt-3">
+      <button id="submit-quiz-btn" class="btn btn-primary btn-lg" onclick="submitQuiz(4)" disabled>
+        Answer all questions (0/10)
+      </button>
+      <span class="text-sm text-muted">All questions must be answered before submitting</span>
+    </div>
+    <div id="quiz-result" style="display:none" class="mt-3"></div>
+  </div>
+</div>
+
+<div class="page-footer">BCG India GSD Onboarding Platform · Confidential</div>
+
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script src="js/quiz.js"></script>
+<script>
+  const state = requireAuth();
+  if (state) {
+    const initials = state.userName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('nav-avatar').textContent = initials;
+    document.getElementById('nav-user').textContent = state.userName.split(' ')[0];
+    renderModuleStatus(4);
+    if (state.modules.module4.status === 'locked') window.location.href = 'dashboard.html';
+  }
+  const currentModule = MODULES_DATA.module4;
+  buildQuiz(currentModule.questions, 'quiz-container');
+</script>
+</body>
+</html>

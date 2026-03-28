@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — BCG Onboarding</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="dashboard.html">
+    <span class="logo-pill">BCG</span>
+    <span>Onboarding Platform</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="dashboard.html"><span>Dashboard</span></a>
+    <a class="nav-link" href="resources.html"><span>Resources</span></a>
+    <a class="nav-link" href="certificate.html"><span>Certificate</span></a>
+  </div>
+  <div class="nav-user-chip">
+    <div class="nav-avatar" id="nav-avatar">?</div>
+    <span id="nav-user">—</span>
+    <button class="btn-logout" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <h1>Welcome back, <span id="hero-name">—</span> 👋</h1>
+    <p>Complete all 6 modules at your own pace. Each module must be passed at 80% before the next unlocks.</p>
+  </div>
+</div>
+
+<div class="page-wrapper-wide">
+
+  <!-- Stats -->
+  <div class="stats-row mt-4">
+    <div class="stat-card">
+      <div class="stat-val" id="stat-completed">0</div>
+      <div class="stat-label">Modules Completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-pct">0%</div>
+      <div class="stat-label">Overall Progress</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-remaining">6</div>
+      <div class="stat-label">Modules Remaining</div>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="card mb-3">
+    <div class="card-body" style="padding:1.25rem 1.5rem">
+      <div class="progress-label">
+        <span class="font-bold text-sm">Overall Progress</span>
+        <span id="progress-text" class="text-sm text-muted">0 of 6 modules complete</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completion banner (hidden by default) -->
+  <div id="complete-banner" style="display:none" class="alert alert-success mb-3" style="align-items:center">
+    🎉 <strong>Congratulations! You've completed all modules.</strong> Download your Engagement Clearance Certificate below.
+    <a href="certificate.html" class="btn btn-primary btn-sm" style="margin-left:auto">Get Certificate →</a>
+  </div>
+
+  <!-- Module grid -->
+  <div class="section-title">Learning Modules</div>
+  <div class="module-grid" id="module-grid"></div>
+
+  <!-- Resources shortcut -->
+  <div class="section-title mt-4">Quick Access</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <a href="resources.html" class="card" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem">
+      <div style="font-size:1.75rem">📚</div>
+      <div>
+        <div class="font-bold text-sm">Resources Library</div>
+        <div class="text-xs text-muted mt-1">NDA, Ginger, SAP Concur, VDI guide & more</div>
+      </div>
+    </a>
+    <a href="certificate.html" class="card" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem">
+      <div style="font-size:1.75rem">🏆</div>
+      <div>
+        <div class="font-bold text-sm">Clearance Certificate</div>
+        <div class="text-xs text-muted mt-1">Auto-generated on 100% completion</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="page-footer">BCG India GSD Onboarding Platform · Built for Nagarro resources · Confidential</div>
+
+<script src="js/app.js"></script>
+<script>
+const MODULE_META = [
+  { num:1, title:'Welcome & Project Overview',          sub:'BCG overview, dual-laptop policy, office setup',              icon:'🏢', href:'module1.html' },
+  { num:2, title:"Who's Who & Org Structure",           sub:'Nagarro & BCG org hierarchy, escalation paths',               icon:'👥', href:'module2.html' },
+  { num:3, title:'Ways of Working & Tools',             sub:'Agile, Slack, Jira, timesheets, leave culture',               icon:'⚙️', href:'module3.html' },
+  { num:4, title:'Compliance, Security & Assets',       sub:'NDA, data security, laptop rules, OS updates',                icon:'🔒', href:'module4.html' },
+  { num:5, title:'Leave, Reimbursements & Essentials',  sub:'Leave chain, Ginger, SAP Concur, Work Package IDs',           icon:'📋', href:'module5.html' },
+  { num:6, title:'Action Checklist — Final Gate',       sub:'Self-declare all actions to unlock your certificate',         icon:'✅', href:'module6.html' },
+];
+
+function render() {
+  const state = requireAuth();
+  if (!state) return;
+
+  // Nav
+  const initials = state.userName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('nav-avatar').textContent = initials;
+  document.getElementById('nav-user').textContent = state.userName.split(' ')[0];
+  document.getElementById('hero-name').textContent = state.userName.split(' ')[0];
+
+  // Stats
+  const prog = getOverallProgress(state);
+  document.getElementById('stat-completed').textContent = prog.completed;
+  document.getElementById('stat-pct').textContent = prog.pct + '%';
+  document.getElementById('stat-remaining').textContent = prog.total - prog.completed;
+  document.getElementById('progress-fill').style.width = prog.pct + '%';
+  document.getElementById('progress-text').textContent = `${prog.completed} of ${prog.total} modules complete`;
+
+  if (state.overallComplete) {
+    document.getElementById('complete-banner').style.display = 'flex';
+  }
+
+  // Module grid
+  const grid = document.getElementById('module-grid');
+  grid.innerHTML = '';
+  MODULE_META.forEach(m => {
+    const key = 'module' + m.num;
+    const mod = state.modules[key];
+    const isLocked    = mod.status === 'locked';
+    const isCompleted = mod.status === 'completed';
+    const scoreHtml = isCompleted
+      ? `<span class="score-chip">Score: ${mod.score}%</span>`
+      : isLocked
+        ? `<span class="badge badge-locked">🔒 Locked</span>`
+        : `<span class="badge badge-progress">In Progress</span>`;
+    const dateHtml = isCompleted
+      ? `<span class="text-xs text-muted">${formatDate(mod.completedAt)}</span>`
+      : `<span class="text-xs text-muted">Not started</span>`;
+
+    const card = document.createElement('a');
+    card.href = isLocked ? '#' : m.href;
+    card.className = `module-card${isLocked?' locked':''}${isCompleted?' completed':''}`;
+    card.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span class="module-num">Module ${m.num}</span>
+        <span style="font-size:1.5rem">${m.icon}</span>
+      </div>
+      <h3>${m.title}</h3>
+      <p>${m.sub}</p>
+      <div class="module-card-footer">
+        ${scoreHtml}
+        ${dateHtml}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+render();
+</script>
+</body>
+</html>

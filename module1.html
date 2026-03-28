@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 — Welcome & Project Overview</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="dashboard.html">
+    <span class="logo-pill">BCG</span><span>Onboarding Platform</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html"><span>← Dashboard</span></a>
+    <a class="nav-link" href="resources.html"><span>Resources</span></a>
+  </div>
+  <div class="nav-user-chip">
+    <div class="nav-avatar" id="nav-avatar">?</div>
+    <span id="nav-user">—</span>
+    <button class="btn-logout" onclick="logout()">Sign out</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="dashboard.html">Dashboard</a> <span>›</span> <span>Module 1</span>
+    </div>
+    <h1>Module 1 — Welcome & Project Overview</h1>
+    <p>Understanding BCG, the engagement model, dual-laptop policy, and your office setup</p>
+  </div>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- Step indicator -->
+  <div class="module-steps mt-4">
+    <div class="step-item active"><div class="step-dot">1</div> Watch Video</div>
+    <div class="step-arrow">›</div>
+    <div class="step-item"><div class="step-dot">2</div> Key Concepts</div>
+    <div class="step-arrow">›</div>
+    <div class="step-item"><div class="step-dot">3</div> Take Quiz</div>
+    <div class="step-arrow">›</div>
+    <div class="step-item"><div class="step-dot">4</div> Pass at 80%</div>
+  </div>
+
+  <!-- Status badge -->
+  <div style="margin-bottom:1.5rem" id="module-status-badge"></div>
+
+  <!-- Video -->
+  <div class="section-title">Watch the Introduction Video</div>
+  <div class="video-container mb-4">
+    <div class="video-label">▶ Module 1 — Welcome & Project Overview</div>
+    <video controls preload="metadata" poster="">
+      <source src="videos/step1.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Key concepts -->
+  <div class="section-title">Key Concepts</div>
+  <div class="info-grid mb-4">
+    <div class="info-block">
+      <h4>🏢 Engagement Model</h4>
+      <p>Staff augmentation, managed service, or hybrid — Nagarro resources work from both BCG India and Nagarro premises.</p>
+    </div>
+    <div class="info-block">
+      <h4>💻 Dual Laptop Policy</h4>
+      <p>Use BCG laptop for BCG-specific tasks. Use Nagarro laptop for any Nagarro-specific tasks. Never mix the two.</p>
+    </div>
+    <div class="info-block">
+      <h4>📍 Office Location</h4>
+      <p>BCG India GSD: 17th Floor, Building 10C, DLF CyberHub, Phase III, Gurgaon, Haryana 122 002.</p>
+    </div>
+    <div class="info-block">
+      <h4>📧 Distribution Group</h4>
+      <p>DG BCG GSD: <strong>bcg.gsd@nagarro.com</strong> — ensure your PCEO adds you post onboarding.</p>
+    </div>
+    <div class="info-block">
+      <h4>⏳ Laptop Delivery</h4>
+      <p>Expect ~2 weeks for your BCG laptop to be ready with a BCG ID. Use this time to learn from colleagues already on the project.</p>
+    </div>
+    <div class="info-block">
+      <h4>👥 BCG Resource Sheet</h4>
+      <p>Find Nagarro colleagues with similar skills in Teams Channel (BCG India GSD) under "BCG Resource Sheet".</p>
+    </div>
+  </div>
+
+  <!-- Quiz -->
+  <div class="section-title">Module Quiz — 6 Questions</div>
+  <div class="alert alert-info mb-3">
+    📌 You need <strong>80% or higher</strong> to pass and unlock Module 2. You can retry as many times as needed.
+  </div>
+
+  <div class="quiz-wrap">
+    <div id="quiz-container"></div>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap" class="mt-3">
+      <button id="submit-quiz-btn" class="btn btn-primary btn-lg" onclick="submitQuiz(1)" disabled>
+        Answer all questions (0/6)
+      </button>
+      <span class="text-sm text-muted">All questions must be answered before submitting</span>
+    </div>
+    <div id="quiz-result" style="display:none" class="mt-3"></div>
+  </div>
+
+</div>
+
+<div class="page-footer">BCG India GSD Onboarding Platform · Confidential</div>
+
+<script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script src="js/quiz.js"></script>
+<script>
+  const state = requireAuth();
+  if (state) {
+    const initials = state.userName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('nav-avatar').textContent = initials;
+    document.getElementById('nav-user').textContent = state.userName.split(' ')[0];
+    renderModuleStatus(1);
+
+    const mod = state.modules.module1;
+    if (mod.status === 'locked') {
+      window.location.href = 'dashboard.html';
+    }
+  }
+  const currentModule = MODULES_DATA.module1;
+  buildQuiz(currentModule.questions, 'quiz-container');
+</script>
+</body>
+</html>
